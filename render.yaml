@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: feira-em-sua-casa-atendimento
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: ZAPI_SEND_URL
+        sync: false
+      - key: ZAPI_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
